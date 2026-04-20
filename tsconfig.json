@@ -1,9 +1,15 @@
 {
   "compilerOptions": {
+    "lib": ["esnext"],
     "target": "esnext",
     "module": "esnext",
     "strict": true,
-    "moduleResolution": "Node"
+    "moduleResolution": "Node",
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "esModuleInterop": true,
+    "moduleDetection": "force",
+    "noUncheckedIndexedAccess": true
   },
   "include": ["./src/**/*.ts"],
   "exclude": ["node_modules"]

@@ -12,6 +12,7 @@ in
 pkgs.mkShellNoCC {
   packages = with pkgs; [
     nodejs_24
+    typescript-language-server
   ];
 
   TMUX_SESSION = "Build a web scraper in Typescript";

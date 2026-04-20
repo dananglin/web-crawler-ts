@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest'
 import { normalizeURL } from "./crawl.ts"
 
-test("Test Normalizing URLs", () => {
-  const expectedNormalizedURL:string = "www.boot.dev/blog/path"
+test("Test normalizing URLs", () => {
+  const expectedNormalizedURL: string = "www.boot.dev/blog/path"
 
   expect(normalizeURL("https://www.boot.dev/blog/path")).toBe(expectedNormalizedURL)
   expect(normalizeURL("http://www.boot.dev/blog/path")).toBe(expectedNormalizedURL)
