@@ -1,0 +1,23 @@
+{
+  "name": "web_scraper",
+  "version": "0.1.0",
+  "description": "A web scraper built in Typescript.",
+  "license": "MIT",
+  "author": "Dan Anglin",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "start": "tsx ./src/index.ts"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^28.0.1",
+    "@types/node": "^25.6.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.4"
+  },
+  "dependencies": {
+    "jsdom": "^29.0.2"
+  }
+}
