@@ -1,5 +1,5 @@
 import { expect, describe, test } from 'vitest'
-import * as html from "./html.ts"
+import * as html from "./html"
 
 describe("Get the heading and first paragraph from HTML documents", () => {
   test("A very simple HTML document", () => {

@@ -1,7 +1,13 @@
 import { JSDOM } from 'jsdom'
 
 export function getHeadingFromHTML(html: string): string {
-  const dom = new JSDOM(html)
+  let dom;
+  try {
+    dom = new JSDOM(html);
+  } catch (err) {
+    throw new Error(`Error parsing the HTML document: ${(err as Error).message}`);
+  }
+
   const heading = dom.window.document.querySelector("h1");
 
   if (!heading) {
@@ -12,7 +18,13 @@ export function getHeadingFromHTML(html: string): string {
 };
 
 export function getFirstParagraphFromHTML(html: string): string {
-  const dom = new JSDOM(html)
+  let dom;
+  try {
+    dom = new JSDOM(html);
+  } catch (err) {
+    throw new Error(`Error parsing the HTML document: ${(err as Error).message}`);
+  }
+
   let firstParagraph: string = "";
 
   const main = dom.window.document.querySelector("main");
@@ -47,7 +59,13 @@ export function getFirstParagraphFromHTML(html: string): string {
 };
 
 export function getURLsFromHTML(html: string, baseURL: string): string[] {
-  const dom = new JSDOM(html)
+  let dom;
+  try {
+    dom = new JSDOM(html);
+  } catch (err) {
+    throw new Error(`Error parsing the HTML document: ${(err as Error).message}`);
+  }
+
   const urls: string[] = [];
 
   const aTags = dom.window.document.querySelectorAll("a");
@@ -58,8 +76,7 @@ export function getURLsFromHTML(html: string, baseURL: string): string[] {
   aTags.forEach((aTag) => {
     const href = aTag.getAttribute("href")
     if (!href) {
-      // TODO: return an error
-      return;
+      throw new Error(`missing "href" attribute from an "a" tag`);
     }
     if (href.startsWith("/")) {
       urls.push(baseURL + href);
@@ -72,7 +89,13 @@ export function getURLsFromHTML(html: string, baseURL: string): string[] {
 }
 
 export function getImagesFromHTML(html: string, baseURL: string): string[] {
-  const dom = new JSDOM(html)
+  let dom;
+  try {
+    dom = new JSDOM(html);
+  } catch (err) {
+    throw new Error(`Error parsing the HTML document: ${(err as Error).message}`);
+  }
+
   const imageURLs: string[] = [];
 
   const images = dom.window.document.querySelectorAll("img");
@@ -83,8 +106,7 @@ export function getImagesFromHTML(html: string, baseURL: string): string[] {
   images.forEach((image) => {
     const src = image.getAttribute("src")
     if (!src) {
-      // TODO: return an error
-      return;
+      throw new Error(`missing "src" attribute from an image element`);
     }
     if (src.startsWith("/")) {
       imageURLs.push(baseURL + src);
@@ -105,10 +127,19 @@ export type ExtractedPageData = {
 };
 
 export function extractPageData(html: string, pageURL: string): ExtractedPageData {
-  const heading = getHeadingFromHTML(html);
-  const firstParagraph = getFirstParagraphFromHTML(html);
-  const outgoingLinks = getURLsFromHTML(html, pageURL);
-  const imageURLs = getImagesFromHTML(html, pageURL);
+  let heading = "";
+  let firstParagraph = "";
+  let outgoingLinks: string[] = [];
+  let imageURLs: string[] = [];
+
+  try {
+    heading = getHeadingFromHTML(html);
+    firstParagraph = getFirstParagraphFromHTML(html);
+    outgoingLinks = getURLsFromHTML(html, pageURL);
+    imageURLs = getImagesFromHTML(html, pageURL);
+  } catch (err) {
+    throw new Error(`Error extracting data from the HTML page: ${(err as Error).message}`);
+  }
 
   return {
     url: pageURL,
