@@ -78,10 +78,11 @@ export function getURLsFromHTML(html: string, baseURL: string): string[] {
     if (!href) {
       throw new Error(`missing "href" attribute from an "a" tag`);
     }
-    if (!href.startsWith("https") || !href.startsWith("http")) {
-      urls.push(baseURL + href);
-    } else {
-      urls.push(href);
+    try {
+      const url = new URL(href, baseURL).toString();
+      urls.push(url);
+    } catch (err) {
+      throw new Error(`invalid href '${href}: ${(err as Error).message}'`);
     }
   });
 

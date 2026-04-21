@@ -9,7 +9,8 @@
     "verbatimModuleSyntax": true,
     "esModuleInterop": true,
     "moduleDetection": "force",
-    "noUncheckedIndexedAccess": true
+    "noUncheckedIndexedAccess": true,
+    "types": ["node"]
   },
   "include": ["./src/**/*.ts"],
   "exclude": ["node_modules"]
