@@ -1,4 +1,4 @@
-import { getHTML } from "./crawl"
+import { crawlPage } from "./crawl"
 
 async function main() {
   const { argv } = require('node:process');
@@ -10,8 +10,8 @@ async function main() {
 
   const baseURL = argv[2];
 
-  const html = await getHTML(baseURL);
-  console.log(html);
+  const record = await crawlPage(baseURL);
+  console.log(record);
 
   process.exit(0);
 }

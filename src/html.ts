@@ -78,7 +78,7 @@ export function getURLsFromHTML(html: string, baseURL: string): string[] {
     if (!href) {
       throw new Error(`missing "href" attribute from an "a" tag`);
     }
-    if (href.startsWith("/")) {
+    if (!href.startsWith("https") || !href.startsWith("http")) {
       urls.push(baseURL + href);
     } else {
       urls.push(href);
